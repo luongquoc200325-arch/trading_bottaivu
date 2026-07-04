@@ -1,0 +1,20 @@
+# ========================================
+# Crypto Trading Bot - Dependencies
+# ========================================
+# Data & indicators
+requests>=2.31.0
+pandas>=2.0.0,<2.2
+# pandas-ta 0.3.14b import "from numpy import NaN" -> vo voi numpy 2.0+.
+# Phai pin numpy < 2.0 neu khong se loi ImportError luc import pandas_ta.
+numpy>=1.24.0,<2.0
+pandas-ta==0.3.14b0
+
+# Telegram bot + scheduler
+python-telegram-bot[job-queue]>=21.0
+apscheduler>=3.10.0
+
+# Config
+python-dotenv>=1.0.0
+
+# Dev / test (optional)
+pytest>=8.0.0

@@ -1,0 +1,16 @@
+# ========================================
+# Crypto Trading Bot - Dependencies
+# Python 3.14+ compatible (no version pins that require source compile)
+# ========================================
+
+# Data & indicators (use latest wheels for Python 3.14)
+requests>=2.31.0
+pandas>=2.0.0
+numpy>=2.0.0
+
+# Telegram bot + scheduler
+python-telegram-bot[job-queue]>=21.0
+apscheduler>=3.10.0
+
+# Config
+python-dotenv>=1.0.0

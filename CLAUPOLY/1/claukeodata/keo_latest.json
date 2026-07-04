@@ -1,0 +1,116 @@
+{
+  "session_timestamp": "2026-06-26T09:12:18.563266+00:00",
+  "bankroll": 50000,
+  "total_markets_analyzed": 114,
+  "keo_count": 3,
+  "total_exposure": 12491,
+  "exposure_pct": 25.0,
+  "keo": [
+    {
+      "rank": 1,
+      "title": "Strait of Hormuz traffic returns to normal by end of June?",
+      "direction": "NO",
+      "p_market": 0.875,
+      "p_est": 0.96,
+      "edge_type": "Process reality (MA mechanics)",
+      "apr": 1260.0,
+      "kelly_full_pct": 68.0,
+      "bet_size": 8500,
+      "cluster": "Hormuz normal",
+      "hours_remaining": 86.9,
+      "liquidity_usd": 124941,
+      "edge_one_line": "7-day MA cần ≥60; hiện ~23/ngày, còn 3.6 ngày — MA không thể leo tới 60 về mặt cơ học.",
+      "resolution": "Resolve YES nếu IMF Portwatch công bố 7-day MA của transit calls (container/dry bulk/RoRo/general cargo/tanker) ≥ 60 cho BẤT KỲ ngày nào tính đến 30/6/2026. Pre-crisis ~93-100.",
+      "ly_do": [
+        "Portwatch transit ~23 tàu/ngày tính đến 20/6/2026 (nguồn IMF Portwatch qua MacroMicro), so với threshold 60 — gap rất lớn.",
+        "7-day MA là trung bình trượt: để MA ≥60 vào 30/6, cả 7 ngày 24-30/6 phải avg 60, nhưng 24-26/6 vẫn quanh 23-30 → không thể đạt dù daily spike mạnh.",
+        "Đây là tại sao thị trường sai phía YES 12.5%: retail price theo 'deal đã ký, traffic sẽ hồi' mà bỏ qua physical lag — Islamabad Memo ký 17/6 nhưng shipping resume mất 3-4 tuần (BH-11).",
+        "Resolution source objective (Portwatch AIS, threshold số cụ thể) → không có resolver discretion."
+      ],
+      "risks": [
+        "Portwatch công bố data point bất thường (revision lớn / spike đột biến) trong 3-4 ngày cuối — xác suất ~4%.",
+        "Dark ships bật lại AIS hàng loạt đẩy số đếm tăng vọt, nhưng vẫn không đủ kéo MA 7 ngày qua 60 trong thời gian còn lại."
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Will Russia capture Kostyantynivka by June 30?",
+      "direction": "NO",
+      "p_market": 0.91,
+      "p_est": 0.95,
+      "edge_type": "Resolution mismatch (ISW Infiltration≠Control)",
+      "apr": 797.0,
+      "kelly_full_pct": 44.4,
+      "bet_size": 3000,
+      "cluster": "Kostyantynivka capture",
+      "hours_remaining": 98.9,
+      "liquidity_usd": 19462,
+      "edge_one_line": "ISW 23/6 vẫn ở 'small group infiltrations, không consolidated control' — Infiltration KHÔNG resolve YES (BH-13).",
+      "resolution": "Resolve YES theo ISW map khi đạt 'Assessed Russian Control' hoặc 'Assessed Russian Advance'. 'Assessed Russian Infiltration Areas' KHÔNG tính (BH-13).",
+      "ly_do": [
+        "ISW assessment 23/6/2026: gains Nga 'remain limited to small group infiltrations that are not resulting in consolidated territorial control' (nguồn ISW qua Kyiv Post/Russia Matters).",
+        "Ukraine còn regain một số vị trí trong thành phố theo cùng báo cáo 23/6 → chưa có dấu hiệu Nga sắp consolidated full control.",
+        "Thị trường price YES 9% đã gần đúng, nhưng từ 'Infiltration' lên 'Control' của cả thành phố trong 4 ngày + ISW upgrade category là cực hiếm → NO honest hơn 91%.",
+        "Putin claim 23/6 'gần kiểm soát' và MoD claim advance — nhưng đây là political claim, ISW (resolution source) thận trọng hơn nhiều, không count claim."
+      ],
+      "risks": [
+        "Nga đang có đà; nếu collapse phòng thủ Ukraine + ISW upgrade nhanh lên 'Control/Advance' trong 4 ngày → thua. Tail ~5%.",
+        "LIQUIDITY MỎNG: NO book chỉ ~$2-3K ở giá tốt; fill $5K trượt lên ~0.934 (2.3%). Đã giảm size xuống $3K để giữ slippage chấp nhận được (BH-06).",
+        "Cùng cluster với 'Kostyantynivka by July 31' (YES 57%) — không bet thêm kèo July 31."
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "Will the Fed increase interest rates by 25 bps after the July 2026 meeting?",
+      "direction": "YES",
+      "p_market": 0.1745,
+      "p_est": 0.24,
+      "edge_type": "Professional lag (CME FedWatch)",
+      "apr": 924.0,
+      "kelly_full_pct": 7.9,
+      "bet_size": 991,
+      "cluster": "Fed July FOMC",
+      "hours_remaining": 782.9,
+      "liquidity_usd": 548218,
+      "edge_one_line": "CME FedWatch ~27.8% hike July vs Polymarket 17.45% — retail lag trong regime hawkish mới (BH-10).",
+      "resolution": "Resolve YES nếu Fed nâng target range thêm 25bps tại họp FOMC 28-29/7/2026. Hiện target 3.50-3.75%.",
+      "ly_do": [
+        "FOMC 17/6/2026: core PCE projection revised lên 3.3% (từ 2.7%), median dot 2026 nâng lên 3.8% từ 3.4% → hàm ý có hike trong năm; 9/18 thành viên dự báo ≥1 hike, 6 người dự báo 2 hikes (nguồn Federal Reserve SEP).",
+        "CME FedWatch hiện ~27.8% hike / 72.2% hold cho July (0% cut); Polymarket chỉ price 17.45% hike → gap ~10 điểm, đúng pattern retail lag CME (BH-10).",
+        "Chair mới Kevin Warsh (hawkish), Fed đã xóa tín hiệu cắt và đẩy cut sang 2027-2028 do inflation spike từ xung đột Iran.",
+        "P_est=24% (dưới CME 27.8%): vì July là họp đầu sau hold 17/6, hike đầu tiên nhiều khả năng rơi vào September hơn — đây là lập luận của phía thị trường, đã discount vào P_est, không ép gap rộng (Nguyên tắc 3)."
+      ],
+      "risks": [
+        "Họp tháng 9 là điểm hike khả dĩ hơn July → nếu Fed chờ thêm 1 kỳ data, July resolve NO. Đây là rủi ro chính, lý do size nhỏ (1/4 Kelly chỉ ~$1K).",
+        "CME number có thể đã dịch chuyển; nếu data việc làm/CPI trước 29/7 mềm đi, hike odds giảm.",
+        "Edge gap mỏng sau discount → conviction thấp nhất trong 3 kèo, size tương ứng nhỏ."
+      ]
+    }
+  ],
+  "notable_rejections": [
+    {
+      "title": "Strait of Hormuz traffic returns to normal by July 15 / July 31",
+      "reason": "Dedup — cùng cluster 'Hormuz normal' (cùng threshold 7-day MA≥60, cùng Portwatch). July 15 (YES 45.5%) và July 31 (YES 58.5%) là coin-flip thực sự về timeline hồi phục, edge không rõ bằng kèo end-June NO. Giữ end-June NO làm edge sạch nhất."
+    },
+    {
+      "title": "Will 40 / 60 / 80 ships transit the Strait of Hormuz by June 30",
+      "reason": "Cluster ship-count khác loại (đếm 1 ngày bất kỳ, không phải 7-day MA 'normal'). 40 ships YES 94.5% gần như đã chắc với traffic đang hồi + dark ships; không identify được mispricing cụ thể → no clear edge, loại cả cluster."
+    },
+    {
+      "title": "Will there be no change in Fed interest rates after the July 2026 meeting (NO)",
+      "reason": "Dedup — cùng Fed July FOMC cluster, là cách diễn đạt yếu hơn của cùng view (hike xảy ra). BUY YES hike25 @0.1745 cho Kelly tốt hơn + thanh khoản tốt hơn → giữ hike25, loại no-change."
+    },
+    {
+      "title": "Iran agrees to surrender enriched uranium / US obtains Iranian enriched uranium by July 31",
+      "reason": "YES 2-4%. Không có edge NO sạch: CBS đưa tin Iran 'agreed in principle to dispose of HEU' và đang trong cửa sổ đàm phán 60 ngày → upside risk cho YES là thực, betting NO chống lại đàm phán đang diễn ra là two-sided risk."
+    }
+  ],
+  "selection_framework": {
+    "buoc1": "Kéo mới 114 markets + 960 news + 114 CLOB books (timestamp 2026-06-26 09:12 UTC).",
+    "buoc2": "Loại pre-market FDV (63 markets, deadline 188-553 ngày, không data edge); tập trung cluster có nguồn data verify được: Hormuz/Portwatch, Fed/CME, Ukraine/ISW, Iran diplomacy.",
+    "buoc3": "Fetch resolution rules thực từ Polymarket + verify số liệu nguồn gốc (Portwatch 7-day MA, CME FedWatch, ISW assessment 23/6) — không assume từ tên kèo.",
+    "buoc4": "Qua đủ 4 câu hỏi bắt buộc (mispricing? giải thích được why? đủ tự tin? user make money được?). Không qua → loại.",
+    "buoc5": "1/4 Kelly trên bankroll $50K; cap 25%/kèo; giảm size theo CLOB slippage (Kostyantynivka NO book mỏng → $3K).",
+    "buoc6": "Dedup mỗi cluster về 1 kèo tốt nhất (Hormuz normal, Fed FOMC, Kostyantynivka capture). 3 kèo cuối là 3 driver độc lập → không cần correlation scaling."
+  }
+}

@@ -1,0 +1,15 @@
+﻿{
+  "name": "antigravity-agent-kit-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server for the .agent Antigravity Kit.",
+  "type": "module",
+  "bin": {
+    "antigravity-agent-kit-mcp": "./index.js"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

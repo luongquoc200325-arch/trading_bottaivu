@@ -1,0 +1,40 @@
+# ── Secrets & Keys ─────────────────────────────────────────────────────────
+.env
+*.pem
+*.key
+*_secret*
+*_private*
+
+# ── Runtime state (không commit data thật) ──────────────────────────────────
+positions.json
+state.json
+state.json.tmp
+
+# ── Logs & CSVs ─────────────────────────────────────────────────────────────
+logs/
+*.csv
+trade_history.csv
+
+# ── Temp / helper scripts (chỉ dùng local) ──────────────────────────────────
+patch_*.py
+backfill_*.py
+check_pos.py
+find_star.py
+analyze_*.py
+resize_positions.py
+patch_positions.py
+init_positions.py
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+
+# ── IDE / OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
