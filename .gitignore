@@ -24,6 +24,8 @@ analyze_*.py
 resize_positions.py
 patch_positions.py
 init_positions.py
+watcher.py
+start.bat
 
 # ── Python ──────────────────────────────────────────────────────────────────
 __pycache__/

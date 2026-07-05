@@ -43,7 +43,10 @@ LEVERAGE       = int(os.getenv(  "LEVERAGE",       "10"))
 MAX_POSITIONS  = int(os.getenv(  "MAX_POSITIONS",  "4"))
 SCAN_INTERVAL  = int(os.getenv(  "SCAN_INTERVAL_HOURS", "2")) * 3600
 MIN_CAPITAL    = float(os.getenv("MIN_CAPITAL",    "200"))
-MAX_SL_PCT     = float(os.getenv("MAX_SL_PCT",     "5.0"))    # bỏ qua tín hiệu nếu SL quá rộng
+MAX_SL_PCT          = float(os.getenv("MAX_SL_PCT",          "5.0"))   # bỏ qua nếu SL quá rộng
+MIN_SL_PCT          = float(os.getenv("MIN_SL_PCT",          "1.5"))   # sàn SL tối thiểu
+MAX_MARGIN_PCT      = float(os.getenv("MAX_MARGIN_PCT",      "0.10"))  # tối đa 10% capital/lệnh
+MAX_TOTAL_MARGIN_PCT= float(os.getenv("MAX_TOTAL_MARGIN_PCT","0.40"))  # tối đa 40% capital tổng cộng
 
 # ── Shared price cache (thread-safe) ─────────────────────────────────────────
 _prices: dict[str, float] = {}
@@ -524,6 +527,10 @@ def auto_trade(signals: list) -> list:
             if sym in open_syms:
                 continue  # đã có vị thế rồi
             sl_pct_raw = sig.get("sl_pct") or 2.0
+            # Áp sàn SL tối thiểu — tránh notional khổng lồ khi ATR nhỏ
+            if sl_pct_raw < MIN_SL_PCT:
+                safe_print(f"[AUTO] {sym} SL={sl_pct_raw:.2f}% quá hẹp → nâng lên {MIN_SL_PCT}%")
+                sl_pct_raw = MIN_SL_PCT
             if sl_pct_raw > MAX_SL_PCT:
                 safe_print(f"[AUTO] {sym} SL={sl_pct_raw:.1f}% quá rộng, bỏ")
                 continue
@@ -544,11 +551,32 @@ def auto_trade(signals: list) -> list:
                     safe_print(f"[AUTO] {sym} không lấy được giá, bỏ")
                     continue
 
-            # Sizing: risk-first
-            risk_usd = cap * RISK_PCT                    # e.g. $40
-            notional = risk_usd / (sl_pct_raw / 100)     # e.g. $2000
-            margin   = max(10, round(notional / LEVERAGE)) # min $10 margin
+            # ── Kiểm tra tổng margin đang dùng ──────────────────────────────────
+            used_margin = sum(
+                p["margin"] for p in data["positions"]
+                if p["status"] == "OPEN"
+            ) + sum(p["margin"] for p in new_positions)
+            max_total   = cap * MAX_TOTAL_MARGIN_PCT
+            if used_margin >= max_total:
+                safe_print(f"[AUTO] Tổng margin ${used_margin:.0f} ≥ giới hạn ${max_total:.0f} (40% capital), dừng")
+                break
+
+            # ── Sizing: 2 trần cứng ───────────────────────────────────────────
+            risk_usd         = cap * RISK_PCT              # VD $19.5
+            margin_from_risk = risk_usd / (sl_pct_raw / 100) / LEVERAGE
+            margin_cap       = cap * MAX_MARGIN_PCT         # VD $200
+            remaining_cap    = max_total - used_margin      # slot còn lại
+
+            margin = min(margin_from_risk, margin_cap, remaining_cap)
+            margin = max(10, round(margin))                 # tối thiểu $10
             notional = margin * LEVERAGE
+
+            safe_print(
+                f"[SIZING] {sym}  SL={sl_pct_raw:.2f}%"
+                f"  risk_margin=${margin_from_risk:.0f}"
+                f"  cap_margin=${margin_cap:.0f}"
+                f"  → margin=${margin}  notional=${notional:,}"
+            )
 
             # SL / TP
             sl_pct = sl_pct_raw / 100
